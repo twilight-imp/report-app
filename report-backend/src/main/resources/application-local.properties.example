@@ -1,0 +1,3 @@
+spring.ai.gigachat.auth.bearer.api-key=ВАШ_AUTHORIZATION_KEY_ИЗ_КАБИНЕТА_SBER
+spring.ai.gigachat.auth.scope=GIGACHAT_API_PERS
+spring.ai.gigachat.auth.unsafe-ssl=true

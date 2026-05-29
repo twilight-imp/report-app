@@ -1,0 +1,17 @@
+report-backend/target/
+report-backend/storage/
+report-backend/scripts/
+report-backend/.idea/
+report-backend/application-local.properties
+report-backend/src/main/resources/application-local.properties
+
+report-frontend/node_modules/
+report-frontend/dist/
+
+.idea/
+*.iml
+.DS_Store
+desktop.ini
+Thumbs.db
+*.zip
+.vscode/
