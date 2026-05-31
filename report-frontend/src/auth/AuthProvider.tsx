@@ -44,7 +44,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
 
   useEffect(() => {
-    if (!authEnabled || !keycloak) {
+    const kc = keycloak;
+    if (!authEnabled || !kc) {
       setAccessTokenProvider(() => undefined);
       return;
     }
@@ -56,9 +57,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           return;
         }
         setAuthenticated(isAuthenticated);
-        setUser(isAuthenticated ? mapUser(keycloak) : null);
+        setUser(isAuthenticated ? mapUser(kc) : null);
         if (isAuthenticated) {
-          setAccessTokenProvider(() => keycloak.token ?? undefined);
+          setAccessTokenProvider(() => kc.token ?? undefined);
         }
         setReady(true);
       })
