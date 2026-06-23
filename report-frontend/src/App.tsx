@@ -181,14 +181,6 @@ function App() {
             <ScheduleDetailModal
               schedule={workspace.schedules.detailSchedule}
               onClose={() => workspace.schedules.setDetailSchedule(null)}
-              onViewReports={() => {
-                workspace.schedules.setDetailSchedule(null);
-                workspace.openScheduleReports(workspace.schedules.detailSchedule!.id);
-              }}
-              onEdit={(schedule) => {
-                workspace.schedules.setDetailSchedule(null);
-                workspace.openEditSchedulePage(schedule);
-              }}
             />
           )}
 

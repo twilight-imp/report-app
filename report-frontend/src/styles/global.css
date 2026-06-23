@@ -2284,13 +2284,28 @@ button:disabled{
 
 .schedule-detail-modal__body{
   display: grid;
-  gap: 12px;
+  gap: 10px;
   margin: 16px 0;
 }
 
-.schedule-detail-modal__body dt{
-  color: var(--muted);
-  font-size: 0.875rem;
+.schedule-detail-modal__line{
+  margin: 0;
+  line-height: 1.45;
+}
+
+.schedule-detail-modal__label{
+  font-weight: 600;
+  color: var(--text);
+}
+
+.schedule-detail-modal__charts-block{
+  display: grid;
+  gap: 6px;
+}
+
+.schedule-detail-modal__charts{
+  margin: 0;
+  padding-left: 1.25rem;
 }
 
 .schedule-detail-modal__footer{
@@ -2302,8 +2317,4 @@ button:disabled{
   justify-content: flex-end;
   flex-wrap: wrap;
   gap: 12px;
-}
-
-.schedule-detail-modal__edit-btn{
-  margin-right: auto;
 }

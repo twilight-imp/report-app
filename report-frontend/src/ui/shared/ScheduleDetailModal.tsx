@@ -1,19 +1,12 @@
-import { Pencil, X } from "lucide-react";
+import { X } from "lucide-react";
 import type { ReportSchedule } from "../../model/reportSchedule";
 
 type ScheduleDetailModalProps = {
   schedule: ReportSchedule;
   onClose: () => void;
-  onViewReports: () => void;
-  onEdit?: (schedule: ReportSchedule) => void;
 };
 
-export function ScheduleDetailModal({
-  schedule,
-  onClose,
-  onViewReports,
-  onEdit
-}: ScheduleDetailModalProps) {
+export function ScheduleDetailModal({ schedule, onClose }: ScheduleDetailModalProps) {
   return (
     <div className="modal-backdrop" role="presentation" onClick={onClose}>
       <div
@@ -28,54 +21,31 @@ export function ScheduleDetailModal({
             <X size={20} aria-hidden />
           </button>
         </header>
-        <dl className="schedule-detail-modal__body">
-          <div>
-            <dt>Название</dt>
-            <dd>{schedule.name}</dd>
+        <div className="schedule-detail-modal__body">
+          <p className="schedule-detail-modal__line">
+            <span className="schedule-detail-modal__label">Название:</span> {schedule.name}
+          </p>
+          <p className="schedule-detail-modal__line">
+            <span className="schedule-detail-modal__label">Формат:</span> {schedule.outputFormatRu}
+          </p>
+          <p className="schedule-detail-modal__line">
+            <span className="schedule-detail-modal__label">Периодичность:</span> {schedule.frequencyRu}
+          </p>
+          <p className="schedule-detail-modal__line">
+            <span className="schedule-detail-modal__label">Срок формирования:</span>{" "}
+            {schedule.periodOffsetDescriptionRu}
+          </p>
+          <div className="schedule-detail-modal__charts-block">
+            <p className="schedule-detail-modal__label">Выбранные диаграммы:</p>
+            <ul className="schedule-detail-modal__charts">
+              {schedule.chartTemplateNames.length > 0 ? (
+                schedule.chartTemplateNames.map((name) => <li key={name}>{name}</li>)
+              ) : (
+                <li>—</li>
+              )}
+            </ul>
           </div>
-          <div>
-            <dt>Формат</dt>
-            <dd>{schedule.outputFormatRu}</dd>
-          </div>
-          <div>
-            <dt>Периодичность</dt>
-            <dd>{schedule.frequencyRu}</dd>
-          </div>
-          <div>
-            <dt>Срок формирования</dt>
-            <dd>{schedule.periodOffsetDescriptionRu}</dd>
-          </div>
-          <div>
-            <dt>Выбранные диаграммы</dt>
-            <dd>
-              <ul>
-                {schedule.chartTemplateNames.length > 0 ? (
-                  schedule.chartTemplateNames.map((name) => <li key={name}>{name}</li>)
-                ) : (
-                  <li>—</li>
-                )}
-              </ul>
-            </dd>
-          </div>
-        </dl>
-        <footer className="schedule-detail-modal__footer schedule-detail-modal__footer--actions">
-          {!schedule.archived && onEdit && (
-            <button
-              type="button"
-              className="btn btn--ghost schedule-detail-modal__edit-btn"
-              onClick={() => {
-                onClose();
-                onEdit(schedule);
-              }}
-            >
-              <Pencil size={16} aria-hidden />
-              Редактировать
-            </button>
-          )}
-          <button type="button" className="btn btn--primary" onClick={onViewReports}>
-            Созданные отчёты
-          </button>
-        </footer>
+        </div>
       </div>
     </div>
   );
